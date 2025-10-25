@@ -1,5 +1,9 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Header from "@/ui/globals/Header";
+import { Suspense } from "react";
+import NextReduxWrapper from "@/redux/NextReduxWrapper";
+import RootLevelOps from "@/rootLevelOps";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -19,11 +23,18 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body
+      <Suspense>
+        <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <NextReduxWrapper>
+          <RootLevelOps />
+          <Header/>
+          {children}
+        </NextReduxWrapper>
       </body>
+      </Suspense>
+    
     </html>
   );
 }
